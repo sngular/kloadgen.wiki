@@ -138,7 +138,7 @@ Once the build is completed, copy target/kloadgen-plugin-&lt;version&gt;.jar fil
 * **ssl.endpoint.identification.algorithm** : SSL endpoint Identification algorithm. Leave default value is you don't want to sent it.
 * **auto.register.schemas** : Allow or disallow SchemaRegistry Client to register the schema if missing
 
-![Kafka Producer Configuration](/Kafka_Producer_Properties.png)
+![Kafka Producer Configuration](https://github.com/corunet/kloadgen/blob/master/Kafka_Producer_Properties.png)
 
 ### Schema Registry Configuration
 
@@ -155,11 +155,11 @@ Server URL will be introduced and properties will be set in the table below. Onl
 
 The _Test Registry_ button will test the connection properties and **retrieve** the subjects list from the Schema Registry.
 
-![Schema Registy Config](/Schema_Registry_Config.png)
+![Schema Registry Config](https://github.com/corunet/kloadgen/blob/master/Schema_Registry_Config.png)
 
 Subject list will be used when configure the AVRO schema to download.
 
-![Schema Registy Config Success](/Schema_Registry_Success.png)
+![Schema Registry Config Success](https://github.com/corunet/kloadgen/blob/master/Schema_Registry_Success.png)
 
 A confirmation message will be show with the number of subjects retrieved from the Registry.
 
@@ -174,13 +174,13 @@ We will see 4 columns where we will configure the Random Generator system.
   * **Field Length** : Field length configuration for the Random Tool. In case of a String mean the number of characters, in case of a Number the number of digits.
   * **Field Values List** : Field possibles values which will be used by the Random Tool to generate values.
 
-![Load Generator Table](/Value_Schema_Load_Generator_Config.png)
+![Load Generator Table](https://github.com/corunet/kloadgen/blob/master/Value_Schema_Load_Generator_Config.png)
 
 ### Value File Load Generator Configuration
 
 This screen will allow to choose a schema from file(.avsc or.json).
 
-![File Generator Table](/Value_Schema_File_Load_Generator_Config.png)
+![File Generator Table](https://github.com/corunet/kloadgen/blob/master/Value_Schema_File_Load_Generator_Config.png)
 
 AVRO or Json structure will be flattened and show in the table.
 
@@ -208,7 +208,7 @@ Similar to the Value File Schema configuration element, but focus to configure a
 
 Similar to the Value Schema configuration element, but focus to configure a Key Schema. Whatever schema define and configure here will be used as a Key Message.
 
-![Key Plain Load Generator Config](/Key_Plain_Load_Generator_Config.png)
+![Key Plain Load Generator Config](https://github.com/corunet/kloadgen/blob/master/Key_Plain_Load_Generator_Config.png)
 
 ### Schema Template Functions
 
@@ -334,7 +334,7 @@ custom sequence of values. **In future versions** typing **"{"** in Field Value 
 
 Here we have an example of how KloadGen generates Sequences:
 
-![Sequence Generator](/Sequence_Generator.png)
+![Sequence Generator](https://github.com/corunet/kloadgen/blob/master/Sequence_Generator.png)
 
 The field name will be generated as sequences from 1 to 5.
 
@@ -343,7 +343,7 @@ The field name will be generated as sequences from 1 to 5.
 This configuration component allow to specify a list of header which will be included in the producer. Headers specified here will be included in every message after be serialized.
 Values will follow the same rules and the message body, if specify a type (basic type) it will generate a random value. If a value is set will be treated as String and serialize in the same way.
 
-![Kafka Header Config](/Kafka_header_config_element.png)
+![Kafka Header Config](https://github.com/corunet/kloadgen/blob/master/Kafka_header_config_element.png)
 
 ## Consumer setup
 
@@ -385,7 +385,7 @@ Values will follow the same rules and the message body, if specify a type (basic
   be less than timeout.millis.
 * **group.id** : Specifies the name of the consumer group the consumers will belong to.
 
-![Kafka Consumer Configuration](/Kafka_Consumer_Properties.png)
+![Kafka Consumer Configuration](https://github.com/corunet/kloadgen/blob/master/Kafka_Consumer_Properties.png)
 
 >KLoadGen Consumer Sampler is compatible with **JSON** and **AVRO** messages. If **JSON** is being used, no extra 
 > configuration is 
@@ -398,7 +398,7 @@ This configuration component allows to specify a Name Strategy to get the correc
 deserialize read messages. It also allows to select a deserializer, if Avro is being used,
 **KafkaAvroDeserializer** must be chosen. (*io.confluent.kafka.serializers.KafkaAvroDeserializer*)
 
-![Value Schema Deserialization Configuration](/Value_Schema_Deserialization_Config.png)
+![Value Schema Deserialization Configuration](https://github.com/corunet/kloadgen/blob/master/Value_Schema_Deserialization_Config.png)
 
 ### Value Schema File Deserialization Configuration
 
@@ -415,7 +415,7 @@ In this configuration screen you can also choose a deserializer. Make sure to **
 you 
 are using a schema loaded from a file. (*net.coru.kloadgen.serializer.AvroDeserializer*)
 
-![Value Schema File Deserialization Configuration](/Value_Schema_File_Deserialization_Config.png)
+![Value Schema File Deserialization Configuration](https://github.com/corunet/kloadgen/blob/master/Value_Schema_File_Deserialization_Config.png)
 
 ### Key Schema Deserialization Configuration
 
@@ -429,7 +429,7 @@ settings selected here will be used to deserialize message Keys.
 
 ## Example Test Plan
 
-[Here](/Example-Test-Plan.jmx) you can find an example of a JMeter Test Plan using the elements defined in this plugin. This test plan will only inject messages in a Kafka Cluster. **Before** execute it you should add your Schema Registry to retrieve the Schema in order to extract the Entity structure. In a future we will include support to read AVRO files.
+[Here](https://github.com/corunet/kloadgen/blob/master/Example-Test-Plan.jmx) you can find an example of a JMeter Test Plan using the elements defined in this plugin. This test plan will only inject messages in a Kafka Cluster. **Before** execute it you should add your Schema Registry to retrieve the Schema in order to extract the Entity structure. In a future we will include support to read AVRO files.
 
 ## StandAlone execution
 
