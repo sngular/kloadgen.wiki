@@ -230,18 +230,18 @@ KLoadGen provides an easy way for random data generation base on the field type.
 | boolean | Field of Boolean type | Random bool value |
 
 #### Logical Types
-| Type | Details |  Returns |
-|----------|:-------:|:--------:|
-| bytes_decimal | Field of bytes type | Random decimal with given precision and scale
-| fixed_decimal | Field of fixed type | Random decimal with given precision and scale
-| string_uuid | Field of string type | Random UUID string
-| int_date | Field of int type | Random number of days representing a date between 1-1-1900 and 1-1-2100
-| int_time-millis | Field of int type | Random number of milliseconds representing an hour
-| long_time-micros | Field of type long | Random number of microseconds representing an hour
-| long_timestamp-millis | Field of type long | Random number of milliseconds representing a timestamp between 1-1-1900 and 1-1-2100 
-| long_timestamp-micros | Field of type long | Random number of microseconds representing a timestamp between 1-1-1900 and 1-1-2100
-| long_local-timestamp-millis | Field of type long | Random number of milliseconds representing a timestamp between 1-1-1900 and 1-1-2100 in a local timezone
-| long_local-timestamp-micros | Field fo type long | Random number of microseconds representing a timestamp between 1-1-1900 and 1-1-2100 in a local timezone
+| Type                        |       Details        |                                                 Returns                                                  |
+|-----------------------------|:--------------------:|:--------------------------------------------------------------------------------------------------------:|
+| bytes_decimal               | Field of bytes type  |                              Random decimal with given precision and scale                               |
+| fixed_decimal               | Field of fixed type  |                              Random decimal with given precision and scale                               |
+| string_uuid                 | Field of string type |                                            Random UUID string                                            |
+| int_date                    |  Field of int type   |                 Random number of days representing a date between 1-1-1900 and 1-1-2100                  |
+| int_time-millis             |  Field of int type   |                            Random number of milliseconds representing an hour                            |
+| long_time-micros            |  Field of type long  |                            Random number of microseconds representing an hour                            |
+| long_timestamp-millis       |  Field of type long  |           Random number of milliseconds representing a timestamp between 1-1-1900 and 1-1-2100           |
+| long_timestamp-micros       |  Field of type long  |           Random number of microseconds representing a timestamp between 1-1-1900 and 1-1-2100           |
+| long_local-timestamp-millis |  Field of type long  | Random number of milliseconds representing a timestamp between 1-1-1900 and 1-1-2100 in a local timezone |
+| long_local-timestamp-micros |  Field fo type long  | Random number of microseconds representing a timestamp between 1-1-1900 and 1-1-2100 in a local timezone |
 
 #### Special Data Types
 
@@ -275,7 +275,13 @@ Example:
 
 #### Special types
 
-There are two special types, first, a mix of map and array, ( * )-map-array which will generate an array of maps. This special type have a way to specify the size of both collections. The size of the array will be placed in braces that do not have colon "[8]", the size of the map will be located to the left of the colon "[8:]" in the braces that have it. The resulting structure follows this pattern: ArrayOfMap[ArraySize][MapSize:]. Secondly, the other special type is the (*)-array-map which will generate a map of arrays, it follows this pattern: MapOfArray[MapSize:][ArraySize].
+There are two special types, first, a mix of map and array, ( * )-map-array which will generate an array of maps. This special type have a way to specify the size of both collections. The size of the array will be placed in braces that do not have colon "[8]", the size of the map will be located to the left of the colon "[8:]" in the braces that have it. The resulting structure follows this pattern: ArrayOfMap[ArraySize][MapSize:]. Secondly, the other special type is the (*)-array-map which will generate a map of arrays, it follows this pattern: MapOfArray[MapSize:][ArraySize]. This formula also applies to the cases of -array-array (ArrayOfArray[ArraySize[ArraySize]) and -map-map (MapOfMap[MapSize:][MapSize:])
+
+#### Differences between AVRO Schema and JsonSchema
+
+Collections inside objects in Json Schema will be **required by default** even if they are not indicated in the required array. Therefore, they will be **initialized by default as an empty collection** if the object that contains them exists, even if they are not required. This behavior will be complementary to null support explained in its corresponding section.
+
+A maximum **level of 2** is set to the number of collection nesting allowed within JsonSchema.
 
 #### Null values
 
@@ -283,7 +289,7 @@ KLoadGen supports the use of null values in FieldValueList for any optional fiel
 
 This applies to any field defined as `"type": ["null", AnyType]`  in an AVRO schema, or any field not included in the `required` array in a Json schema, that **has `null` included** in the corresponding FieldValueList.
 
-This feature works with a simple field, a `string` for example, and also with further complex structures, as a `string` field inside a `record` field, with **only one exception**.
+This feature works with a simple field, a `string` for example, and also with further complex structures, as a `string` field inside a `record` field, with **with some exceptions**.
 
 In case you have a complex object, as a map, array or record, defined as **required** and **all of its children fields are optional**, there could be a conflict. If all the children fields receives `null` in their FieldValueList, all of them will be null, and since an object with all of its fields set to null is equivalent to a null object, this situation will be violating the **required** status of the outer object.
 
@@ -318,7 +324,9 @@ O3-Required{
 ```
 
 This will work the same trough objects with more than one level, so the generated field will always be the last child of the last child on each level, in the last example `C7`. The result then will be like `O3: {C5: null, O4: {C6: null, C7: ramdonValue}}`.
- 
+
+The other exception is only on JsonSchema, **the collections within objects (type : object) cannot be null**, so they will be considered **required by default** and in this case they will always be initialized even if they are not required. In this way they will complement the null support explained above and will be generated in the same way as the last element
+
 ## Special functions
 
 | Type | Details |  Returns |
