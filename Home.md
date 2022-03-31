@@ -102,7 +102,7 @@ or just
  mvn clean install
 ```
 
-Once the build is completed, copy target/kloadgen-plugin-&lt;version&gt;.jar file to JMETER_HOME/lib/ext directory.
+Once the build is completed, copy target/kloadgen-&lt;version&gt;.jar file to JMETER_HOME/lib/ext directory.
 
 ## Producer setup
 
