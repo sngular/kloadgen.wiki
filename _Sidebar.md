@@ -1,5 +1,5 @@
 # Overview
-  - [About KLoadGen](about.md)
+  - [About KLoadGen](about)
   - [KLoadGen architecture](architecture.md)
 
 # Getting started
