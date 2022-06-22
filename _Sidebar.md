@@ -3,7 +3,7 @@
   - [KLoadGen architecture](architecture.md)
 
 # Getting started
-  - [Prerequisites](getting-started.md#prerequisites)
+  - [Prerequisites](getting-started#prerequisites)
   - [Quickstart](getting-started.md#quickstart)
   - [How to contribute](contributing.md)
 
