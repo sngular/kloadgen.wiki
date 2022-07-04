@@ -26,7 +26,7 @@ KLoadGen includes the following components:
  
   - **Simple Key Config:** this JMeter config element allows to define a simple basic key to send into the message.
  
-> We will go through the details of setting up this sampler and its configuration elements in the [Producer configuration](producer-configuration.md) page.
+> We will go through the details of setting up this sampler and its configuration elements in the [Producer configuration](producer-configuration) page.
  
 - **Kafka Consumer Sampler:** this JMeter Java sampler reads messages from Kafka. It uses the key and value configuration to deserialize the messages that it reads.
 
@@ -38,7 +38,7 @@ KLoadGen includes the following components:
 
   - **Key Schema File Deserializer Config:** this JMeter config element allows to upload a key schema file to deserialize the message key.
 
-> We will go through the details of setting up this sampler and its configuration elements in the [Consumer configuration](consumer-configuration.md) page.
+> We will go through the details of setting up this sampler and its configuration elements in the [Consumer configuration](consumer-configuration) page.
 
 
 

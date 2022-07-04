@@ -1,26 +1,26 @@
 # Overview
-  - [About KLoadGen](about)
-  - [KLoadGen architecture](architecture.md)
+  - [About KLoadGen](home)
+  - [KLoadGen architecture](architecture)
 
 # Getting started
   - [Prerequisites](getting-started#prerequisites)
-  - [Quickstart](getting-started.md#quickstart)
-  - [How to contribute](contributing.md)
+  - [Quickstart](getting-started#quickstart)
+  - [How to contribute](contributing)
 
 # Installation
- - [Install as a JMeter library](installation.md#install-as-a-jmeter-library)
- - [Download a prebuilt version from Maven](installation.md#download-a-prebuilt-version-from-maven)
- - [Install as a dependency](installation.md#install-as-a-dependency)
+ - [Install as a JMeter library](installation#install-as-a-jmeter-library)
+ - [Download a prebuilt version from Maven](installation#download-a-prebuilt-version-from-maven)
+ - [Install as a dependency](installation#install-as-a-dependency)
 
 # Configuration
-  - [Producer configuration](producer-configuration.md)
-  - [Consumer configuration](consumer-configuration.md)
-  - [Schemas](schemas.md)
+  - [Producer configuration](producer-configuration)
+  - [Consumer configuration](consumer-configuration)
+  - [Schemas](schemas)
 
 # Knowledge content
-  - [How to run the plugin](how-to-run.md)
-  - [Example test plan](example-test-plan.md)
+  - [How to run the plugin](how-to-run)
+  - [Example test plan](example-test-plan)
  
 # Additional information
-  - [Overview](additional-information.md)
-  - [Release notes](release-notes.md)
+  - [Overview](additional-information)
+  - [Release notes](release-notes)
